@@ -1,12 +1,16 @@
-name: K6 Performance Testing
+name: Performance Tests (k6)
 
 on:
   push:
     branches: [ master ]
   pull_request:
     branches: [ master ]
-  schedule:   
+  schedule:
     - cron: '0 12 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   run-test:
